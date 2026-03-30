@@ -1,0 +1,1 @@
+// Legacy React file purged for Vue 3 migration.

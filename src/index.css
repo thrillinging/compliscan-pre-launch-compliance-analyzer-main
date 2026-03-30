@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 212 90% 56%; /* View UI Plus #2d8cf0 */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 212 90% 56%;
+    --radius: 4px;
+  }
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 212 90% 56%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212 90% 56%;
+  }
+  body {
+    @apply antialiased text-slate-900 dark:text-slate-100;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+@layer utilities {
+  .bg-gradient-warm-mesh {
+    background-color: #f8f9fa;
+    background-image:
+      radial-gradient(at 0% 0%, hsla(212, 90%, 96%, 1) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, hsla(212, 90%, 98%, 1) 0px, transparent 50%);
+  }
+  .iview-shadow {
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+  }
+  .iview-table-header {
+    @apply bg-slate-50 font-bold text-slate-600 border-b border-slate-200 uppercase text-[12px] tracking-wider;
+  }
+  .print-text {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    page-break-inside: avoid !important;
+  }
+  /* PDF Export Capture Logic */
+  .pdf-capture-mode {
+    background: #ffffff !important;
+    padding: 20mm !important;
+    width: 210mm !important; /* A4 width scale */
+    color-scheme: light !important;
+  }
+  .pdf-capture-mode button,
+  .pdf-capture-mode .print-hidden,
+  .pdf-capture-mode header,
+  .pdf-capture-mode footer,
+  .pdf-capture-mode [role="tablist"],
+  .pdf-capture-mode .lucide-moon,
+  .pdf-capture-mode .lucide-sun {
+    display: none !important;
+  }
+  .pdf-capture-mode .shadow-sm,
+  .pdf-capture-mode .shadow-md,
+  .pdf-capture-mode .shadow-xl {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+  /* Force Radix Accordions to show content in PDF */
+  .pdf-capture-mode [data-state="closed"] > [role="region"],
+  .pdf-capture-mode [data-state="open"] > [role="region"] {
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    visibility: visible !important;
+  }
+  .pdf-capture-mode .max-w-7xl {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+@media print {
+  .print-hidden { display: none !important; }
+  body { background: white !important; font-size: 10pt; }
+  .max-w-7xl { max-width: 100% !important; padding: 0 !important; }
+}
